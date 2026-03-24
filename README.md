@@ -134,7 +134,7 @@ Aplicación web segura con **Spring Boot** (backend) + **HTML/JS** (frontend), d
 
 ## 🛠️ Stack Tecnológico
 
-- **Backend:** Java 17, Spring Boot, Spring Security, JJWT, H2.
+- **Backend:** Java 17, Spring Boot, Spring Security, JWT, H2.
 - **Frontend:** HTML5, CSS3, JavaScript.
 - **Infraestructura:** AWS EC2, Apache httpd, DuckDNS.
 
@@ -151,6 +151,6 @@ Aplicación web segura con **Spring Boot** (backend) + **HTML/JS** (frontend), d
 
 ## 👨‍💻 Autor
 
-**Miguel Eduardo Guillermo**  
+**Juan Miguel Rojas Chaparro**  
 Escuela Colombiana de Ingeniería Julio Garavito  
 Taller TDSE - Marzo 2026
