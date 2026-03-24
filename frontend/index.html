@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secure Application - TDSE</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Login Form -->
+        <div id="loginForm" class="form-container active">
+            <h1>🔒 Acceso Seguro</h1>
+            <form onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label for="loginUsername">Usuario:</label>
+                    <input 
+                        type="text" 
+                        id="loginUsername" 
+                        placeholder="Ingresa tu usuario" 
+                        required
+                        autocomplete="username"
+                    >
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">Contraseña:</label>
+                    <input 
+                        type="password" 
+                        id="loginPassword" 
+                        placeholder="Ingresa tu contraseña" 
+                        required
+                        autocomplete="current-password"
+                    >
+                </div>
+                <button type="submit" class="btn btn-primary">Iniciar Sesión</button>
+                <p class="toggle-form">
+                    ¿No tienes cuenta? <a href="#" onclick="toggleForms(event)">Regístrate aquí</a>
+                </p>
+            </form>
+        </div>
+
+        <!-- Register Form -->
+        <div id="registerForm" class="form-container">
+            <h1>📝 Crear Cuenta</h1>
+            <form onsubmit="handleRegister(event)">
+                <div class="form-group">
+                    <label for="regUsername">Usuario:</label>
+                    <input 
+                        type="text" 
+                        id="regUsername" 
+                        placeholder="Elige un usuario" 
+                        required
+                        autocomplete="username"
+                    >
+                </div>
+                <div class="form-group">
+                    <label for="regEmail">Email:</label>
+                    <input 
+                        type="email" 
+                        id="regEmail" 
+                        placeholder="tu@email.com" 
+                        required
+                        autocomplete="email"
+                    >
+                </div>
+                <div class="form-group">
+                    <label for="regPassword">Contraseña:</label>
+                    <input 
+                        type="password" 
+                        id="regPassword" 
+                        placeholder="Mín. 8 caracteres" 
+                        required
+                        autocomplete="new-password"
+                        minlength="8"
+                    >
+                    <small>La contraseña se encriptará con BCrypt en el servidor</small>
+                </div>
+                <div class="form-group">
+                    <label for="regConfirmPassword">Confirmar Contraseña:</label>
+                    <input 
+                        type="password" 
+                        id="regConfirmPassword" 
+                        placeholder="Repite tu contraseña" 
+                        required
+                        autocomplete="new-password"
+                        minlength="8"
+                    >
+                </div>
+                <button type="submit" class="btn btn-primary">Registrarse</button>
+                <p class="toggle-form">
+                    ¿Ya tienes cuenta? <a href="#" onclick="toggleForms(event)">Inicia sesión</a>
+                </p>
+            </form>
+        </div>
+
+        <!-- Dashboard (After Login) -->
+        <div id="dashboard" class="dashboard-container">
+            <div class="header">
+                <h1>✅ Bienvenido <span id="usernameDisplay"></span></h1>
+                <button class="btn btn-danger" onclick="handleLogout()">Cerrar Sesión</button>
+            </div>
+
+            <div class="content">
+                <h2>Panel de Control Seguro</h2>
+                <p>Los datos se transmiten de forma segura mediante HTTPS y JWT tokens.</p>
+                
+                <div class="info-box">
+                    <h3>📊 Estado de la Conexión</h3>
+                    <p>Token JWT: <code id="tokenDisplay">Activo</code></p>
+                    <p>Usuario: <span id="userDisplay"></span></p>
+                </div>
+
+                <div class="actions">
+                    <button class="btn btn-secondary" onclick="fetchPublicMessage()">
+                        📢 Mensaje Público
+                    </button>
+                    <button class="btn btn-secondary" onclick="fetchProtectedData()">
+                        🔐 Datos Protegidos
+                    </button>
+                </div>
+
+                <div id="responseBox" class="response-box hidden">
+                    <h3>Respuesta del Servidor:</h3>
+                    <p id="responseContent"></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Message Box -->
+        <div id="messageBox" class="message-box hidden"></div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
